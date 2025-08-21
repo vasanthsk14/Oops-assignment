@@ -1,0 +1,39 @@
+// Base class
+class User {
+    protected String name;
+
+    User(String name) {
+        this.name = name;
+    }
+
+    public void displayRole() {
+        System.out.println(name + " is a Normal User");
+    }
+}
+
+// Subclass
+class Admin extends User {
+    Admin(String name) {
+        super(name);
+    }
+
+    @Override
+    public void displayRole() {
+        System.out.println(name + " is an Admin");
+    }
+}
+
+// Main class
+public class DynamicBindingExample {
+    public static void main(String[] args) {
+        // Parent reference -> Parent object
+        User u1 = new User("Arun");
+
+        // Parent reference -> Child object (dynamic binding)
+        User u2 = new Admin("Karthik");
+
+        // Method calls
+        u1.displayRole();  // Executes User's method
+        u2.displayRole();  // Executes Admin's method (decided at runtime)
+    }
+}
